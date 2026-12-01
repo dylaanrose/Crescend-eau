@@ -8,6 +8,7 @@
 //   node tools/shots.mjs --largeurs 390,960,1440,1920
 //   node tools/shots.mjs --reduit                 émule « prefers-reduced-motion: reduce »
 //   node tools/shots.mjs --sans-js                JavaScript désactivé
+//   node tools/shots.mjs --sans-bandeau           choix de cookies déjà fait (le bandeau ne masque plus le bas de page)
 //   node tools/shots.mjs --sortie dossier --echelle 0.75
 //
 // Code de sortie 1 si une page a une erreur dans la console ou déborde horizontalement.
@@ -28,6 +29,7 @@ const widths = arg('largeurs', '390,1440').split(',').map(Number);
 const scale = Number(arg('echelle', 1));
 const reduced = process.argv.includes('--reduit');
 const noJs = process.argv.includes('--sans-js');
+const noBanner = process.argv.includes('--sans-bandeau');
 const pages = arg('pages')
   ? arg('pages').split(',')
   : readdirSync(root).filter((f) => f.endsWith('.html') && !f.includes('Maquette')).map((f) => f.slice(0, -5)).sort();
@@ -96,6 +98,7 @@ try {
     if (mobile) await cmd('Emulation.setTouchEmulationEnabled', { enabled: true });
     if (reduced) await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     if (noJs) await cmd('Emulation.setScriptExecutionDisabled', { value: true });
+    if (noBanner) await cmd('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.setItem('cr-consent', JSON.stringify({ mesure: false, medias: false, date: Date.now() })); } catch {}` });
     const evaluate = async (expression) => (await cmd('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value;
     const shot = async (file, clip) => {
       const { data } = await cmd('Page.captureScreenshot', clip ? { format: 'png', captureBeyondViewport: true, clip } : { format: 'png' });

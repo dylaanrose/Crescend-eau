@@ -43,12 +43,15 @@ img { max-width: 100%; }
 @keyframes crPulse { 0% { transform: translate(-50%, -50%) scale(.6); opacity: .7; } 100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; } }
 .wave-fill .cr-wave__lines { animation: crWave 9s ease-in-out infinite; }
 .wave-fill .cr-wave__glow { animation: crWave 9s ease-in-out infinite, crGlow 6s ease-in-out infinite; }
-/* Pied de page : en plus de la dérive d’ensemble, chaque ligne ondule à son propre rythme et en opposition de phase
-   avec sa voisine : l’amplitude verticale s’inverse (elle passe par zéro), si bien que les lignes se croisent. */
-@keyframes crCross { 0%, 100% { transform: scaleY(1.5); } 50% { transform: scaleY(-.9); } }
-.ftr__wave .cr-wave__lines path, .ftr__wave .cr-wave__glow path { transform-box: fill-box; transform-origin: center; animation: crCross 9s ease-in-out infinite; }
-.ftr__wave .cr-wave__lines .cr-wave__l1 { animation-delay: -4.5s; }
-.ftr__wave .cr-wave__lines .cr-wave__l2 { animation-duration: 12s; animation-delay: -2s; }
+/* Pied de page : trois lignes qui ondulent en glissant, chacune à sa longueur d’onde, son rythme et son sens :
+   elles se croisent sans cesse. Seule la translation est animée (composée par le navigateur, sans flou ni recalcul). */
+@keyframes crDrift { to { transform: translate3d(-50%, 0, 0); } }
+.ftr__line { position: absolute; top: 0; left: 0; height: 100%; will-change: transform; animation: crDrift 22s linear infinite; }
+.ftr__line--0 { width: 200%; }
+.ftr__line--1 { width: 150%; animation-duration: 28s; animation-direction: reverse; }
+.ftr__line--2 { width: 250%; animation-duration: 36s; }
+.ftr__line .cr-wave__glow path { stroke-width: 7; opacity: .16; }
+.ftr__line path { vector-effect: non-scaling-stroke; }
 
 /* ---------- En-tête ---------- */
 .hdr-sticky { position: sticky; top: 0; z-index: var(--z-header); height: var(--hdr-h); pointer-events: none; }
