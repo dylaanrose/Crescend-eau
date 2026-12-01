@@ -145,6 +145,7 @@ img { max-width: 100%; }
 .stats { position: relative; background: var(--surface-000); }
 .stats__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .stats__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .stat { display: flex; flex-direction: column; gap: 6px; padding: 40px 32px; }
 .stat:first-child { padding-left: 0; }
 .stat__num { display: flex; align-items: baseline; gap: 4px; font: var(--text-display); letter-spacing: .01em; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -569,8 +570,8 @@ a.pcard:hover { background: var(--surface-400); border-color: var(--accent); }
   .phero .cr-hero__media { height: 220px; }
   .phero .cr-hero__content { padding-top: 0; padding-bottom: 48px; }
   .crumbs { margin-bottom: 20px; }
-  /* Chiffres clés : trois lignes alignées (chiffre à gauche, texte à droite), sans filet ni case vide. */
-  .stats__grid--3 { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-5) var(--space-5); padding-block: var(--space-6); }
+  /* Chiffres clés : lignes alignées (chiffre à gauche, texte à droite), sans filet ni case vide. */
+  .stats__grid--3, .stats__grid--2 { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-5) var(--space-5); padding-block: var(--space-6); }
   .stat { display: contents; }
   .stat__num { font-size: 40px; line-height: 46px; }
   .stat__unit { font-size: 20px; }

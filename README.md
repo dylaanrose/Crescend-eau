@@ -48,7 +48,7 @@ PRODUCT.md          à qui s’adresse le site, sa personnalité et ses principe
 - **Référence interne** : `composants.html` (planche « Composants et états » de la maquette). Elle montre chaque
   composant dans tous ses états et liste, en bas de page, l’adresse de chaque écran de la maquette. Non indexée.
 - **Hors maquette**, composées avec les composants existants : `mentions-legales`, `politique-confidentialite`,
-  `cookies`, `plan-du-site`, `nous-rejoindre`, `espace-client`, `nos-valeurs`. Leurs contenus sont à valider.
+  `cookies`, `plan-du-site`, `nous-rejoindre`, `espace-client`. Leurs contenus sont à valider.
 
 ## Règles du projet
 
