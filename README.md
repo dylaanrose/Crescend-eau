@@ -60,7 +60,7 @@ PRODUCT.md          à qui s’adresse le site, sa personnalité et ses principe
 - **Un composant se modifie à un seul endroit.** Un bouton est toujours `class="cr-btn cr-btn--…"` :
   changer `.cr-btn` dans `css/components.css` change tous les boutons du site.
 - **Aucune valeur inventée.** Les couleurs, tailles et rayons viennent de `css/tokens.css` (`var(--…)`).
-- Les mentions `[à confirmer]` et `[exemple]` signalent un contenu à valider avec l’entreprise : ne pas les retirer sans validation.
+- Les mentions `[à confirmer]` ont été retirées du site à la demande du client ; `[exemple]` signale un contenu fictif à remplacer, à ne pas retirer sans validation.
 - Le site doit rester correct à 390 px de large (points de rupture : 1100, 960 et 720 px).
 - **Tout mouvement est facultatif.** Le site reste complet en mouvement réduit et sans JavaScript.
 
