@@ -146,7 +146,14 @@ function bouton(href, texte, plein) {
   const fond = plein ? COULEURS.accent : 'transparent';
   const couleur = plein ? COULEURS.surAccent : COULEURS.texte;
   const bordure = plein ? COULEURS.accent : '#5e6a72';
-  return `<a href="${echapper(href)}" style="display:inline-block;min-width:200px;padding:14px 28px;border-radius:999px;border:1px solid ${bordure};background:${fond};font:600 13px/20px ${TITRES};letter-spacing:.1em;text-transform:uppercase;text-align:center;text-decoration:none;color:${couleur};">${echapper(texte)}</a>`;
+  return `<a href="${echapper(href)}" style="display:block;box-sizing:border-box;width:260px;max-width:100%;padding:14px 20px;border-radius:999px;border:1px solid ${bordure};background:${fond};font:600 13px/20px ${TITRES};letter-spacing:.1em;text-transform:uppercase;text-align:center;text-decoration:none;color:${couleur};">${echapper(texte)}</a>`;
+}
+
+// Boutons empilés dans une colonne de même largeur : alignés et espacés sur tous les clients de messagerie
+// (côte à côte, ils se chevauchaient ou se collaient dès que l’écran se rétrécissait).
+function pile(...boutons) {
+  const lignes = boutons.filter(Boolean).map((b) => `<tr><td align="center" style="padding:0 0 14px 0;">${b}</td></tr>`).join('');
+  return `<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">${lignes}</table>`;
 }
 
 // Construit le courrier. « public » : 'equipe' (compte rendu interne) ou 'visiteur' (accusé de réception).
@@ -158,8 +165,8 @@ function composer({ champs, formulaire, numero, public: lecteur, siteUrl, date }
     ? `Une demande vient d’arriver par le site${prenomNom ? ` de la part de <strong style="color:${COULEURS.texte};">${echapper(prenomNom)}</strong>` : ''}. Voici son compte rendu.`
     : `Bonjour${prenomNom ? ` ${echapper(prenomNom)}` : ''}, nous avons bien reçu votre demande. Voici le compte rendu de ce que vous nous avez transmis.`;
   const prochaine = equipe
-    ? (champs.email ? bouton(`mailto:${champs.email}?subject=${encodeURIComponent('Votre demande ' + numero)}`, 'Répondre', true) : '') + (champs.telephone ? ' &nbsp; ' + bouton('tel:' + champs.telephone.replace(/[^+\d]/g, ''), 'Appeler', false) : '')
-    : bouton('tel:' + ENTREPRISE.telLien, 'Nous appeler', true) + ' &nbsp; ' + bouton('mailto:' + ENTREPRISE.mail, 'Nous écrire', false);
+    ? pile(champs.email && bouton(`mailto:${champs.email}?subject=${encodeURIComponent('Votre demande ' + numero)}`, 'Répondre', true), champs.telephone && bouton('tel:' + champs.telephone.replace(/[^+\d]/g, ''), 'Appeler', false))
+    : pile(bouton('tel:' + ENTREPRISE.telLien, 'Nous appeler', true), bouton('mailto:' + ENTREPRISE.mail, 'Nous écrire', false));
   const phraseFin = equipe
     ? 'Vous pouvez répondre directement à ce message : la réponse part vers le visiteur.'
     : `Un complément, une correction&nbsp;? Répondez simplement à ce message ou appelez-nous au ${ENTREPRISE.tel}.`;

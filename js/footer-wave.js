@@ -1,20 +1,46 @@
-// Vagues du pied de page : trois lignes dont la forme ondule lentement et de façon irrégulière.
-// Chaque point du tracé suit deux sinusoïdes de rythmes et de phases tirés au hasard à chaque chargement :
-// rien ne se répète, les lignes se rapprochent, se croisent et s’écartent. Seul l’attribut « d » change.
+// Vagues du pied de page : trois lignes fines qui ondulent comme de vrais rubans d’eau.
+// Chaque ligne additionne trois ondes de longueurs d’onde, de vitesses, de sens et de phases tirés au hasard à chaque
+// chargement, modulées le long de la ligne (elles se creusent et s’apaisent par endroits) : rien ne se répète, les lignes
+// se rapprochent, se croisent et s’écartent. Le tracé est lissé (courbes de Catmull-Rom) et seul l’attribut « d » change.
 // Sans JavaScript ou en mouvement réduit, le tracé écrit dans le HTML reste affiché ; hors écran, rien ne tourne.
-const CENTERS = [72, 80, 88];     // hauteur moyenne de chaque ligne (viewBox de 140 de haut) : lignes rapprochées
-const SWING = [5, 20, 20, 20, 20, 5]; // amplitude d’un point : départ, 4 points de contrôle, arrivée (volontairement modeste)
+const W = 960;                 // largeur du viewBox ; la hauteur est de 140
+const SEGMENTS = 16;           // points d’échantillonnage le long de la ligne
+const CENTERS = [64, 76, 88];  // hauteur moyenne de chaque ligne : rapprochées
+const AMPLITUDES = [9, 6, 4];  // amplitude des trois ondes d’une ligne (cumul ≈ 19 sur 140)
+const TAU = Math.PI * 2;
 const rand = (min, max) => min + Math.random() * (max - min);
-const wobble = () => ({ f1: rand(0.25, 0.6), p1: rand(0, 6.28), f2: rand(0.5, 1), p2: rand(0, 6.28) });
+const sign = () => (Math.random() < 0.5 ? -1 : 1);
+const wave = (k, a) => ({ k: k * rand(0.8, 1.25), a, speed: sign() * rand(0.35, 0.9), phase: rand(0, TAU) });
+
+const makeLine = (center) => ({
+  center,
+  waves: [wave(1, AMPLITUDES[0]), wave(1.7, AMPLITUDES[1]), wave(2.6, AMPLITUDES[2])],
+  envelope: wave(0.8, 1), // module l’amplitude le long de la ligne : 0,5 à 1
+});
+
+const heightAt = (line, u, t) => {
+  const e = 0.75 + 0.25 * Math.sin(line.envelope.k * u * TAU + line.envelope.speed * 0.6 * t + line.envelope.phase);
+  return line.center + e * line.waves.reduce((sum, w) => sum + w.a * Math.sin(w.k * u * TAU + w.speed * t + w.phase), 0);
+};
+
+// Courbe lisse passant par tous les points (Catmull-Rom converti en Bézier).
+const smooth = (pts) => {
+  let d = `M${pts[0][0]} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)},${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)},${p2[0]} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+};
 
 export function initFooterWave() {
   const paths = [...document.querySelectorAll('.ftr__wave path')];
   if (!paths.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const lines = paths.map((path, i) => ({ path, y: CENTERS[i] ?? 80, points: SWING.map(wobble) }));
+  const lines = paths.map((path, i) => ({ path, line: makeLine(CENTERS[i] ?? 76) }));
 
-  const draw = (t) => lines.forEach(({ path, y, points }) => {
-    const [a, c1, c2, c3, c4, b] = points.map((w, k) => y + SWING[k] * (0.62 * Math.sin(w.f1 * t + w.p1) + 0.38 * Math.sin(w.f2 * t + w.p2)));
-    path.setAttribute('d', `M0 ${a.toFixed(1)} C 160 ${c1.toFixed(1)}, 320 ${c2.toFixed(1)}, 480 ${c3.toFixed(1)} S 800 ${c4.toFixed(1)}, 960 ${b.toFixed(1)}`);
+  const draw = (t) => lines.forEach(({ path, line }) => {
+    const pts = Array.from({ length: SEGMENTS + 1 }, (_, i) => [(W * i) / SEGMENTS, heightAt(line, i / SEGMENTS, t)]);
+    path.setAttribute('d', smooth(pts));
   });
 
   let frame = 0;

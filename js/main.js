@@ -10,6 +10,7 @@ import { initZone } from './zone.js';
 import { initScrolly } from './scrolly.js';
 import { initConsent } from './consent.js';
 import { initFooterWave } from './footer-wave.js';
+import { initReveal } from './reveal.js';
 
 initScrolly(); // en premier : la hauteur du hero de l’accueil en dépend
 initHeader();
@@ -21,3 +22,4 @@ initForms(); // avant initDevis : prérempli les champs que le devis relit
 initDevis();
 initConsent();
 initFooterWave();
+initReveal();
