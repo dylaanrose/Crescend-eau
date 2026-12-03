@@ -526,8 +526,6 @@ a.pcard:hover { background: var(--surface-400); border-color: var(--accent); }
   @keyframes crWipeUp { from { clip-path: inset(100% 0 0 0); } }
   .reveal--wait { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity var(--dur-4) var(--ease-out), transform var(--dur-4) var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
   .reveal--wait.is-in { opacity: 1; transform: none; }
-  .reveal-wipe.reveal--wait { transform: none; clip-path: inset(0 100% 0 0); transition: opacity var(--dur-3) linear, clip-path 1100ms var(--ease-out); transition-delay: 0s; }
-  .reveal-wipe.reveal--wait.is-in { clip-path: inset(0); }
   /* Méthode : le numéro rebondit, le trait le relie à l’étape suivante, la photo se dévoile de bas en haut. */
   .reveal--wait.is-in .cr-steps__num { animation: crPop 700ms var(--ease-out) calc(var(--i, 0) * 90ms + 250ms) backwards; }
   .reveal--wait.is-in.crescendo__step::after { animation: crLine 900ms var(--ease-out) calc(var(--i, 0) * 90ms + 500ms) backwards; }

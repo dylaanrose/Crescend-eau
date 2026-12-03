@@ -1,7 +1,7 @@
 // Animations au défilement : les blocs en dessous de l’écran apparaissent quand ils y arrivent (fondu + montée, en
 // cascade dans une même rangée). Fonctionne sur tous les navigateurs (le défilement piloté en CSS n’existe pas sur Safari).
 // Les blocs déjà visibles au chargement ne sont jamais masqués ; sans JavaScript ou en mouvement réduit, tout reste affiché.
-const TARGETS = '.reveal-wipe, .sec-head, .crescendo__step, .steprow, .tile, .pcard, .pledge, .proj, .band, .stat, .box, .quote, .fact';
+const TARGETS = '.cr-ba, .sec-head, .crescendo__step, .steprow, .tile, .pcard, .pledge, .proj, .band, .stat, .box, .quote, .fact';
 const CLEAN_AFTER = 1800; // ms : fin de la plus longue animation, on rend alors la main aux survols du composant
 
 export function initReveal() {
