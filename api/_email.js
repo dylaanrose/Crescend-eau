@@ -8,7 +8,6 @@ const COULEURS = {
   carte: '#0a1317', // --surface-300
   trait: '#1a262d', // --line
   accent: '#3ab0b5', // --accent
-  clair: '#11d4d9', // --accent-hover
   teinte: '#0c2a2e', // --accent-soft
   surAccent: '#04181b', // --on-accent
   texte: '#f5f6f6', // --ink
@@ -123,6 +122,11 @@ function lignes(champs, formulaire) {
   return sections.filter(([, rangees]) => rangees.length);
 }
 
+// L’app Gmail en mode sombre inverse les couleurs (le turquoise du site virait au vert foncé) :
+// elle ne touche pas aux dégradés, d’où l’aplat ; -webkit-text-fill-color protège le texte quand le client le garde.
+const aplat = (c) => `background-color:${c};background-image:linear-gradient(${c},${c});`;
+const encre = (c) => `color:${c};-webkit-text-fill-color:${c};`;
+
 function rangeeHtml([libelle, valeur]) {
   return `<tr>
 <td valign="top" width="38%" style="padding:10px 16px 10px 0;font:500 12px/18px ${CORPS};letter-spacing:.08em;text-transform:uppercase;color:${COULEURS.discret};">${echapper(libelle)}</td>
@@ -134,7 +138,7 @@ function sectionHtml([titre, rangees]) {
   return `<tr><td style="padding:0 0 16px 0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${COULEURS.carte}" style="background:${COULEURS.carte};border:1px solid ${COULEURS.trait};border-radius:16px;">
 <tr><td style="padding:24px 28px 12px 28px;">
-<p style="margin:0 0 8px 0;font:600 12px/16px ${TITRES};letter-spacing:.2em;text-transform:uppercase;color:${COULEURS.accent};">${echapper(titre)}</p>
+<p style="margin:0 0 8px 0;font:600 12px/16px ${TITRES};letter-spacing:.2em;text-transform:uppercase;${encre(COULEURS.accent)}">${echapper(titre)}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 ${rangees.map(rangeeHtml).join('\n')}
 </table>
@@ -143,10 +147,10 @@ ${rangees.map(rangeeHtml).join('\n')}
 }
 
 function bouton(href, texte, plein) {
-  const fond = plein ? COULEURS.accent : 'transparent';
-  const couleur = plein ? COULEURS.surAccent : COULEURS.texte;
+  const fond = plein ? aplat(COULEURS.accent) : 'background:transparent;';
+  const couleur = plein ? encre(COULEURS.surAccent) : `color:${COULEURS.texte};`;
   const bordure = plein ? COULEURS.accent : '#5e6a72';
-  return `<a href="${echapper(href)}" style="display:block;box-sizing:border-box;width:260px;max-width:100%;padding:14px 20px;border-radius:999px;border:1px solid ${bordure};background:${fond};font:600 13px/20px ${TITRES};letter-spacing:.1em;text-transform:uppercase;text-align:center;text-decoration:none;color:${couleur};">${echapper(texte)}</a>`;
+  return `<a href="${echapper(href)}" style="display:block;box-sizing:border-box;width:260px;max-width:100%;padding:14px 20px;border-radius:999px;border:1px solid ${bordure};${fond}font:600 13px/20px ${TITRES};letter-spacing:.1em;text-transform:uppercase;text-align:center;text-decoration:none;${couleur}">${echapper(texte)}</a>`;
 }
 
 // Boutons empilés dans une colonne de même largeur : alignés et espacés sur tous les clients de messagerie
@@ -181,11 +185,12 @@ function composer({ champs, formulaire, numero, public: lecteur, siteUrl, date }
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
 <tr><td style="padding:0 0 24px 4px;"><a href="${echapper(siteUrl)}"><img src="${echapper(siteUrl)}/assets/img/email/logo.png" width="210" alt="Crescend’eau, une vague de propreté" style="display:block;border:0;height:auto;"></a></td></tr>
 <tr><td style="padding:0 0 16px 0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${COULEURS.carte}" style="background:${COULEURS.carte};border:1px solid ${COULEURS.trait};border-top:3px solid ${COULEURS.accent};border-radius:16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${COULEURS.carte}" style="background:${COULEURS.carte};border:1px solid ${COULEURS.trait};border-radius:16px;">
+<tr><td height="3" style="height:3px;line-height:3px;font-size:0;border-radius:16px 16px 0 0;${aplat(COULEURS.accent)}">&nbsp;</td></tr>
 <tr><td style="padding:36px 28px 32px 28px;">
-<p style="margin:0 0 16px 0;font:600 12px/16px ${TITRES};letter-spacing:.2em;text-transform:uppercase;color:${COULEURS.accent};">Compte rendu</p>
-<h1 style="margin:0 0 20px 0;font:500 30px/38px ${TITRES};letter-spacing:.03em;text-transform:uppercase;color:${COULEURS.texte};">${echapper(formulaire.titre)}<br><span style="color:${COULEURS.accent};">${echapper(formulaire.accent)}</span></h1>
-<p style="margin:0 0 24px 0;"><span style="display:inline-block;padding:6px 14px;border-radius:999px;background:${COULEURS.teinte};font:600 12px/16px ${TITRES};letter-spacing:.1em;color:${COULEURS.clair};">N° ${echapper(numero)}</span> <span style="font:400 13px/20px ${CORPS};color:${COULEURS.discret};">&nbsp;${echapper(date)}</span></p>
+<p style="margin:0 0 16px 0;font:600 12px/16px ${TITRES};letter-spacing:.2em;text-transform:uppercase;${encre(COULEURS.accent)}">Compte rendu</p>
+<h1 style="margin:0 0 20px 0;font:500 30px/38px ${TITRES};letter-spacing:.03em;text-transform:uppercase;color:${COULEURS.texte};">${echapper(formulaire.titre)}<br><span style="${encre(COULEURS.accent)}">${echapper(formulaire.accent)}</span></h1>
+<p style="margin:0 0 24px 0;"><span style="display:inline-block;padding:6px 14px;border-radius:999px;background:${COULEURS.teinte};font:600 12px/16px ${TITRES};letter-spacing:.1em;${encre(COULEURS.accent)}">N° ${echapper(numero)}</span> <span style="font:400 13px/20px ${CORPS};color:${COULEURS.discret};">&nbsp;${echapper(date)}</span></p>
 <p style="margin:0;font:400 16px/26px ${CORPS};color:${COULEURS.doux};">${intro}</p>
 </td></tr></table>
 </td></tr>
