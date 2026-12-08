@@ -7,7 +7,7 @@ const COULEURS = {
   fond: '#02070a', // --surface-100
   carte: '#0a1317', // --surface-300
   trait: '#1a262d', // --line
-  accent: '#3ab0b5', // --accent
+  accent: '#11d4d9', // --accent-hover : la référence demandée pour les e-mails
   teinte: '#0c2a2e', // --accent-soft
   surAccent: '#04181b', // --on-accent
   texte: '#f5f6f6', // --ink
