@@ -564,7 +564,6 @@ a.pcard:hover { background: var(--surface-400); border-color: var(--accent); }
   .crescendo__step::after { display: none; }
   .quotes, .cols3 { grid-template-columns: 1fr; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fact:nth-child(3) { padding-left: 0; }
   .ba-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steprow { grid-template-columns: 1fr; gap: 20px; }
   .steprow--media:nth-child(even) .steprow__media { order: 0; }
